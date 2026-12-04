@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -56,12 +57,12 @@ font-weight:bold;
 font-size:16px;
 }
 
-
 @media(min-width:800px){
 .grid{
 grid-template-columns:repeat(5,1fr);
 }
 }
+
 .pagination{
 display:flex;
 justify-content:center;
@@ -71,139 +72,118 @@ flex-wrap:wrap;
 padding:30px 10px;
 }
 
-
 .pagination a{
-
 background:#0f1729;
 color:white;
-
 padding:10px 16px;
-
 border-radius:12px;
-
 text-decoration:none;
-
 font-weight:bold;
-
 font-size:14px;
-
 border:1px solid #263653;
-
 transition:0.2s;
-
 }
-
 
 .pagination a:hover{
-
 background:#388bff;
-
 border-color:#388bff;
-
 transform:translateY(-2px);
-
 }
 
-
 .telegram-container{
-padding:18px 20px 0;
+display:flex;
+gap:10px;
+width:100%;
+box-sizing:border-box;
+padding:18px 12px 0;
+}
+
+.telegram-container a{
+flex:1;
+min-width:0;
+box-sizing:border-box;
+text-align:center;
+text-decoration:none;
+font-size:12px;
+padding:13px 6px;
+border-radius:8px;
 }
 
 .telegram-button{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:10px;
-width:100%;
-max-width:420px;
-margin:0 auto;
-padding:14px 18px;
 background:#229ED9;
 color:white;
-text-decoration:none;
-font-size:16px;
 font-weight:bold;
-border-radius:12px;
-transition:0.2s;
+}
+
+.whatsapp-button{
+background:#25D366;
+color:#fff;
+font-weight:bold;
 }
 
 .telegram-button:hover{
 background:#168ac0;
-transform:translateY(-2px);
-}
-.telegram-container {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0 12px;
 }
 
-.telegram-container a {
-  flex: 1;
-  min-width: 0;
-  box-sizing: border-box;
-  text-align: center;
-  text-decoration: none;
-  font-size: 12px;
-  padding: 13px 6px;
-  border-radius: 8px;
+.ad-container{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px 10px;
 }
 
-.whatsapp-button {
-  background: #25D366;
-  color: #fff;
-  font-weight: bold;
+.ad-container div{
+width:320px;
+max-width:100%;
+overflow:hidden;
 }
-
 </style>
-
-
-
 </head>
-  
+
 <body>
 
 <header>
 ▶ Donat <span>Hyper</span>
 </header>
 
-
 <div class="telegram-container">
-  <a class="telegram-button"
-     href="https://t.me/+G3kNUvBVrmUxNTg9"
-     target="_blank"
-     rel="noopener noreferrer">
-    ✈ GABUNG GRUP TELEGRAM
-  </a>
 
-  <a class="whatsapp-button"
-     href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
-     target="_blank"
-     rel="noopener noreferrer">
-    💬 SALURAN WHATSAPP
-  </a>
+<a class="telegram-button"
+href="https://t.me/+G3kNUvBVrmUxNTg9"
+target="_blank"
+rel="noopener noreferrer">
+✈ GABUNG GRUP TELEGRAM
+</a>
+
+<a class="whatsapp-button"
+href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
+target="_blank"
+rel="noopener noreferrer">
+💬 SALURAN WHATSAPP
+</a>
+
 </div>
-
 
 <div class="grid" id="videos">
 Loading...
 </div>
-  
-<div style="display:flex;justify-content:center;align-items:center;padding:20px 10px;">
-  <div style="width:320px;max-width:100%;overflow:hidden;">
-    <script>
-      atOptions = {
-        'key' : 'e970eb76b18e744a27442ea05cfdf982',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
-      };
-    </script>
-    <script src="https://biomanos.org/22/e970eb76b18e744a27442ea05cfdf982"></script>
-  </div>
+
+<!-- IKLAN ADSTERRA BARU -->
+<div class="ad-container">
+<div>
+<script>
+  atOptions = {
+    'key' : 'e970eb76b18e744a27442ea05cfdf982',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/e970eb76b18e744a27442ea05cfdf982"></script>
 </div>
+</div>
+<!-- AKHIR IKLAN -->
 
 <div class="pagination">
 
@@ -230,7 +210,6 @@ Loading...
 
 </div>
 
-
 <script>
 
 async function loadVideos(){
@@ -242,20 +221,14 @@ try{
 const page =
 new URLSearchParams(window.location.search).get("page") || 1;
 
-
 const res =
 await fetch("/api/v1/video/list?page=" + page);
-
 
 const data = await res.json();
 
 console.log(data);
 
-
-// API mengirim hasil dalam bentuk string "hasil"
 const real = data;
-
-
 
 if(!real.result || !real.result.videos){
 
@@ -265,16 +238,11 @@ return;
 
 }
 
-
-
 box.innerHTML="";
-
-
 
 real.result.videos
 .filter(video => video.status === "active")
 .forEach(video=>{
-
 
 box.innerHTML += `
 
@@ -283,35 +251,27 @@ box.innerHTML += `
 <img src="${video.thumbnail || video.player_img || 'https://picsum.photos/400/600'}">
 
 <div class="title">
-
 ${video.title || video.video_title || "Tanpa judul"}
-
 </div>
 
 </a>
 
 `;
 
-
 });
-
 
 }catch(error){
 
 console.log(error);
-
 box.innerHTML="Gagal mengambil video";
 
 }
 
 }
 
-
 loadVideos();
 
-
 </script>
-
 
 </body>
 </html>
