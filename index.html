@@ -77,12 +77,28 @@ button:disabled{opacity:.35;cursor:not-allowed}
   gap:20px 16px;
 }
 .video-card{min-width:0;color:inherit;text-decoration:none}
+
+/* THUMBNAIL: FOTO DI TENGAH, SISI KIRI-KANAN HITAM */
 .thumb-box{
-  position:relative;overflow:hidden;aspect-ratio:16/9;
-  border-radius:14px;background:var(--panel2);
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  border-radius:14px;
+  background:#000;
   border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-.thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-box img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  background:#000;
+}
+
 .duration-badge{
   position:absolute;right:9px;bottom:9px;
   padding:4px 7px;border-radius:6px;
@@ -117,75 +133,12 @@ button:disabled{opacity:.35;cursor:not-allowed}
   margin-bottom:17px;
 }
 .back-btn{background:var(--panel2);border:1px solid var(--line)}
-
-/* PLAYER HITAM DENGAN THUMBNAIL DI TENGAH */
 .player-shell{
-  position:relative;
-  overflow:hidden;
-  width:100%;
-  aspect-ratio:16/9;
-  border:1px solid var(--line);
-  border-radius:17px;
-  background:#000;
+  overflow:hidden;border:1px solid var(--line);
+  border-radius:17px;background:#000;
 }
-.player-ratio{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  background:#000;
-}
-.player-ratio iframe{
-  width:100%;
-  height:100%;
-  border:0;
-  display:block;
-  background:#000;
-}
-.player-poster{
-  position:absolute;
-  inset:0;
-  z-index:2;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#000;
-  cursor:pointer;
-}
-.player-poster img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.play-button{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  width:88px;
-  height:88px;
-  border:0;
-  border-radius:50%;
-  background:#ff1680;
-  display:grid;
-  place-items:center;
-  box-shadow:0 5px 30px #0008;
-  cursor:pointer;
-  transition:transform .2s,background .2s;
-}
-.play-button:hover{
-  transform:translate(-50%,-50%) scale(1.08);
-  background:#ed0870;
-}
-.play-button svg{
-  width:35px;
-  height:35px;
-  fill:white;
-  margin-left:5px;
-}
-.player-poster.hidden{display:none}
-
+.player-ratio{aspect-ratio:16/9;width:100%}
+.player-ratio iframe{width:100%;height:100%;border:0;display:block}
 .video-info{
   margin-top:18px;padding:20px;
   border:1px solid var(--line);border-radius:15px;
@@ -210,8 +163,6 @@ footer{
   .search-form button{padding:11px 14px}
   .player-shell{border-radius:11px}
   .video-info{padding:15px}
-  .play-button{width:68px;height:68px}
-  .play-button svg{width:28px;height:28px}
 }
 @media(max-width:360px){
   .video-grid{grid-template-columns:1fr}
@@ -275,7 +226,6 @@ footer{
   </div>
 
   <div class="player-shell">
-
     <div class="player-ratio">
       <iframe id="embedFrame"
         src="about:blank"
@@ -285,17 +235,6 @@ footer{
         loading="lazy">
       </iframe>
     </div>
-
-    <!-- Thumbnail video dengan sisi hitam -->
-    <div class="player-poster" id="playerPoster">
-      <img id="posterImage" src="" alt="Thumbnail video">
-      <button class="play-button" id="playButton" aria-label="Putar video">
-        <svg viewBox="0 0 24 24">
-          <path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.2 5.2c.8.4.8 1.5 0 1.9l-9.2 5.2c-.7.4-1.6-.1-1.6-.9V5.8z"/>
-        </svg>
-      </button>
-    </div>
-
   </div>
 
   <div class="video-info">
@@ -327,7 +266,6 @@ let searchQuery = "";
 let cachedVideos = {};
 let hasLoadedHome = false;
 let searchTimer = null;
-let currentVideoLink = "";
 
 const homeView = document.getElementById("homeView");
 const watchView = document.getElementById("watchView");
@@ -338,9 +276,6 @@ const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
 const pageIndicator = document.getElementById("pageIndicator");
 const embedFrame = document.getElementById("embedFrame");
-const playerPoster = document.getElementById("playerPoster");
-const posterImage = document.getElementById("posterImage");
-const playButton = document.getElementById("playButton");
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -368,15 +303,6 @@ function getVideoId(video) {
   }
 
   return "";
-}
-
-function getThumbnail(video) {
-  return video?.thumbnail ||
-    video?.thumb ||
-    video?.poster ||
-    video?.screenshot ||
-    video?.image ||
-    "";
 }
 
 function formatDuration(value) {
@@ -409,7 +335,7 @@ function formatDuration(value) {
   return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
 }
 
-// Menggunakan proxy Cloudflare Pages.
+// Proxy Cloudflare Pages.
 async function callApi(endpoint) {
   const response = await fetch("/_api" + endpoint, {
     method: "GET",
@@ -495,7 +421,7 @@ function renderVideos(videos) {
     const id = getVideoId(video);
     const title = video?.title || "Video tanpa judul";
 
-    const thumbnail = getThumbnail(video) ||
+    const thumbnail = video?.thumbnail ||
       `https://picsum.photos/seed/${encodeURIComponent(id || "video")}/640/360`;
 
     return `
@@ -522,39 +448,6 @@ function renderVideos(videos) {
   }).join("");
 }
 
-// Mengatur thumbnail halaman video.
-function showPoster(video) {
-  const thumbnail = getThumbnail(video);
-
-  posterImage.onerror = () => {
-    posterImage.onerror = null;
-    posterImage.removeAttribute("src");
-  };
-
-  if (thumbnail) {
-    posterImage.src = thumbnail;
-  } else {
-    posterImage.removeAttribute("src");
-  }
-
-  playerPoster.classList.remove("hidden");
-}
-
-// Memulai pemutaran video setelah tombol Play diklik.
-function startVideo() {
-  if (!currentVideoLink) return;
-
-  playerPoster.classList.add("hidden");
-  embedFrame.src = currentVideoLink;
-}
-
-playButton.addEventListener("click", startVideo);
-playerPoster.addEventListener("click", event => {
-  if (event.target !== playButton) {
-    startVideo();
-  }
-});
-
 // Membuka video berdasarkan ID.
 async function openWatch(filecode, updateUrl = true) {
   if (!filecode) return;
@@ -575,15 +468,11 @@ async function openWatch(filecode, updateUrl = true) {
   let video = cachedVideos[filecode];
 
   embedFrame.src = "about:blank";
-  currentVideoLink = "";
 
-  document.getElementById("videoTitle").textContent =
-    "Memuat video...";
-
-  showPoster(video);
-
-  // Ambil informasi video jika belum ada di cache.
   if (!video) {
+    document.getElementById("videoTitle").textContent =
+      "Memuat video...";
+
     try {
       const info = await callApi(
         `/v1/video/info?filecode=${encodeURIComponent(filecode)}`
@@ -603,8 +492,7 @@ async function openWatch(filecode, updateUrl = true) {
           title: item.video_title || item.title || "Video Stream",
           length: item.video_length ?? item.length,
           uploaded: item.video_created || item.uploaded || "-",
-          link: item.link || "",
-          thumbnail: getThumbnail(item)
+          link: item.link || ""
         };
 
         cachedVideos[filecode] = video;
@@ -615,10 +503,6 @@ async function openWatch(filecode, updateUrl = true) {
     }
   }
 
-  // Perbarui thumbnail setelah informasi video didapat.
-  showPoster(video);
-
-  // Tentukan alamat embed video.
   let targetSrc = "";
 
   if (video?.link) {
@@ -638,7 +522,7 @@ async function openWatch(filecode, updateUrl = true) {
       DEFAULT_MIRRORS[0] + encodeURIComponent(filecode);
   }
 
-  currentVideoLink = targetSrc;
+  embedFrame.src = targetSrc;
 
   const titleText = video?.title || "Video Stream";
 
@@ -656,8 +540,6 @@ async function openWatch(filecode, updateUrl = true) {
 // Kembali ke halaman utama.
 function goHome(resetSearch = false, updateUrl = true) {
   embedFrame.src = "about:blank";
-  currentVideoLink = "";
-  playerPoster.classList.remove("hidden");
 
   watchView.style.display = "none";
   homeView.style.display = "block";
