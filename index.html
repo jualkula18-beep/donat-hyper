@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <meta name="description" content="StreamKing - platform streaming video.">
+<meta name="profiton-domain-verification" content="394aaa9c6e18c357eac52559387fae00fed418bd1d834799bda16c4486ece46e" />
 <title>StreamKing - Platform Streaming Video</title>
 
 <style>
@@ -77,8 +78,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
   gap:20px 16px;
 }
 .video-card{min-width:0;color:inherit;text-decoration:none}
-
-/* THUMBNAIL: FOTO DI TENGAH, SISI KIRI-KANAN HITAM */
 .thumb-box{
   position:relative;
   overflow:hidden;
@@ -86,19 +85,14 @@ button:disabled{opacity:.35;cursor:not-allowed}
   border-radius:14px;
   background:#000;
   border:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:center;
 }
 .thumb-box img{
   width:100%;
   height:100%;
   object-fit:contain;
-  object-position:center;
-  display:block;
   background:#000;
+  display:block;
 }
-
 .duration-badge{
   position:absolute;right:9px;bottom:9px;
   padding:4px 7px;border-radius:6px;
@@ -335,7 +329,7 @@ function formatDuration(value) {
   return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
 }
 
-// Proxy Cloudflare Pages.
+// Menggunakan proxy Cloudflare Pages.
 async function callApi(endpoint) {
   const response = await fetch("/_api" + endpoint, {
     method: "GET",
