@@ -5,9 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="StreamKing - platform streaming video.">
-<meta name="profiton-domain-verification" content="394aaa9c6e18c357eac52559387fae00fed418bd1d834799bda16c4486ece46e" />
-<title>StreamKing - Platform Streaming Video</title>
+<meta name="description" content="Donat Hyper - platform streaming video.">
+
+<meta name="profiton-domain-verification" content="394aaa9c6e18c357eac52559387fae00fed418bd1d834799bda16c4486ece46e">
+
+<title>Donat Hyper - Platform Streaming Video</title>
+
+<!-- ProfitOn Popunder Ads -->
+<script data-cfasync="false" async type="text/javascript" src="https://ow.fondlehiring.com/rrvZf1GxjLm/164501"></script>
 
 <style>
 :root {
@@ -79,16 +84,12 @@ button:disabled{opacity:.35;cursor:not-allowed}
 }
 .video-card{min-width:0;color:inherit;text-decoration:none}
 .thumb-box{
-  position:relative;
-  overflow:hidden;
-  aspect-ratio:16/9;
-  border-radius:14px;
-  background:#000;
+  position:relative;overflow:hidden;aspect-ratio:16/9;
+  border-radius:14px;background:#000;
   border:1px solid var(--line);
 }
 .thumb-box img{
-  width:100%;
-  height:100%;
+  width:100%;height:100%;
   object-fit:contain;
   background:#000;
   display:block;
@@ -140,6 +141,27 @@ button:disabled{opacity:.35;cursor:not-allowed}
 }
 .video-info h1{margin:0 0 12px;font-size:23px;overflow-wrap:anywhere}
 .meta{display:flex;flex-wrap:wrap;gap:9px 18px;color:var(--muted);font-size:13px}
+
+/* Tombol download */
+.download-area{margin-top:18px}
+.download-btn{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  padding:16px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#6d8cff,#8d5cf6);
+  color:white;
+  text-decoration:none;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.2s;
+}
+.download-btn:hover{
+  opacity:.85;
+  transform:translateY(-2px);
+}
 footer{
   padding:22px 20px;border-top:1px solid var(--line);
   color:#77849b;text-align:center;font-size:12px;
@@ -167,13 +189,13 @@ footer{
 <body>
 
 <header class="topbar">
-  <a class="brand" href="/" aria-label="StreamKing beranda">
+  <a class="brand" href="/" aria-label="Donat Hyper beranda">
     <span class="brand-mark">
       <svg viewBox="0 0 24 24">
         <path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.2 5.2c.8.4.8 1.5 0 1.9l-9.2 5.2c-.7.4-1.6-.1-1.6-.9V5.8z"/>
       </svg>
     </span>
-    <span>StreamKing</span>
+    <span>Donat Hyper</span>
   </a>
   <div class="top-note">Temukan dan tonton video favoritmu</div>
 </header>
@@ -238,11 +260,20 @@ footer{
       <span>Durasi: <strong id="videoDuration">HD</strong></span>
     </div>
   </div>
+
+  <div class="download-area">
+    <a href="https://uplcm.com/4/9797999"
+       class="download-btn"
+       target="_blank"
+       rel="noopener noreferrer">
+      ⬇ DOWNLOAD VIDEO
+    </a>
+  </div>
 </section>
 
 </main>
 
-<footer>StreamKing · Platform Streaming Video</footer>
+<footer>Donat Hyper · Platform Streaming Video</footer>
 
 <script>
 const LIMIT = 24;
@@ -409,7 +440,7 @@ async function fetchVideos(page = 1) {
   nextBtn.disabled = currentPage >= totalPages;
 }
 
-// Menampilkan kartu video.
+// Menampilkan kartu video dengan thumbnail di tengah dan sisi hitam.
 function renderVideos(videos) {
   gridEl.innerHTML = videos.map(video => {
     const id = getVideoId(video);
@@ -520,7 +551,7 @@ async function openWatch(filecode, updateUrl = true) {
 
   const titleText = video?.title || "Video Stream";
 
-  document.title = `${titleText} - StreamKing`;
+  document.title = `${titleText} - Donat Hyper`;
 
   document.getElementById("videoTitle").textContent = titleText;
 
@@ -538,7 +569,7 @@ function goHome(resetSearch = false, updateUrl = true) {
   watchView.style.display = "none";
   homeView.style.display = "block";
 
-  document.title = "StreamKing - Platform Streaming Video";
+  document.title = "Donat Hyper - Platform Streaming Video";
 
   if (updateUrl) {
     history.pushState({}, "", "/");
