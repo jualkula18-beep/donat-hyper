@@ -11,7 +11,7 @@
 
 <title>Donat Hyper - Platform Streaming Video</title>
 
-<!-- ProfitOn Popunder Ads -->
+<!-- ProfitOn Popunder -->
 <script data-cfasync="false" async type="text/javascript" src="https://ow.fondlehiring.com/rrvZf1GxjLm/164501"></script>
 
 <style>
@@ -59,6 +59,58 @@ main{width:min(1180px,calc(100% - 40px));margin:auto;padding:34px 0 56px}
 .eyebrow{color:#9eafff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
 .sub{margin:0;color:var(--muted);font-size:14px}
+
+/* Komunitas */
+.community-box{
+  margin:22px 0 25px;
+  padding:17px;
+  background:linear-gradient(135deg,#111e35,#172238);
+  border:1px solid var(--line);
+  border-radius:15px;
+}
+.community-heading{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-bottom:14px;
+}
+.community-heading strong{font-size:15px;color:#fff}
+.community-heading span{font-size:12px;color:var(--muted)}
+.community-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.community-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 10px;
+  color:#fff;
+  text-decoration:none;
+  border-radius:12px;
+  transition:.2s;
+}
+.community-btn:hover{
+  transform:translateY(-2px);
+  opacity:.9;
+}
+.community-btn svg{
+  width:25px;
+  height:25px;
+  flex-shrink:0;
+}
+.community-btn span{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.community-btn strong{font-size:13px}
+.community-btn small{font-size:10px;opacity:.85}
+.telegram-btn{background:#168bd0}
+.whatsapp-btn{background:#168b55}
+
 .search-wrap{margin:24px 0 27px}
 .search-form{display:flex;gap:10px;max-width:650px}
 .search-form input{
@@ -142,7 +194,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .video-info h1{margin:0 0 12px;font-size:23px;overflow-wrap:anywhere}
 .meta{display:flex;flex-wrap:wrap;gap:9px 18px;color:var(--muted);font-size:13px}
 
-/* Tombol download */
+/* Tombol Download */
 .download-area{margin-top:18px}
 .download-btn{
   display:flex;
@@ -158,10 +210,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   letter-spacing:1px;
   transition:.2s;
 }
-.download-btn:hover{
-  opacity:.85;
-  transform:translateY(-2px);
-}
+.download-btn:hover{opacity:.85;transform:translateY(-2px)}
 
 /* Adsterra Banner */
 .adsterra-banner{
@@ -177,6 +226,7 @@ footer{
   padding:22px 20px;border-top:1px solid var(--line);
   color:#77849b;text-align:center;font-size:12px;
 }
+
 @media(max-width:950px){
   .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -193,6 +243,9 @@ footer{
 }
 @media(max-width:360px){
   .video-grid{grid-template-columns:1fr}
+  .community-box{padding:12px}
+  .community-buttons{gap:7px}
+  .community-btn{gap:6px;padding:11px 5px}
 }
 </style>
 </head>
@@ -218,6 +271,42 @@ footer{
     <div class="eyebrow">Streaming video</div>
     <h1>Temukan tontonanmu.</h1>
     <p class="sub">Cari video dan pilih yang ingin kamu tonton.</p>
+  </div>
+
+  <!-- Telegram dan WhatsApp -->
+  <div class="community-box">
+    <div class="community-heading">
+      <strong>Gabung Komunitas Kami</strong>
+      <span>Ikuti update terbaru Donat Hyper</span>
+    </div>
+
+    <div class="community-buttons">
+      <a href="https://t.me/+MdGaM-uYncUxZWFl"
+         class="community-btn telegram-btn"
+         target="_blank"
+         rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M21.9 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.5 14l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.4c.9-.3 1.8.2 1.6.8z"/>
+        </svg>
+        <span>
+          <strong>Telegram</strong>
+          <small>Gabung Grup</small>
+        </span>
+      </a>
+
+      <a href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
+         class="community-btn whatsapp-btn"
+         target="_blank"
+         rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4zM12.1 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.7 9.7 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c-.1 5.3-4.5 9.7-9.9 9.7zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.6.2-.2.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/>
+        </svg>
+        <span>
+          <strong>WhatsApp</strong>
+          <small>Ikuti Saluran</small>
+        </span>
+      </a>
+    </div>
   </div>
 
   <div class="search-wrap">
@@ -387,7 +476,7 @@ function formatDuration(value) {
   return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
 }
 
-// Menggunakan proxy Cloudflare Pages.
+// Proxy Cloudflare Pages.
 async function callApi(endpoint) {
   const response = await fetch("/_api" + endpoint, {
     method: "GET",
@@ -467,7 +556,7 @@ async function fetchVideos(page = 1) {
   nextBtn.disabled = currentPage >= totalPages;
 }
 
-// Menampilkan kartu video dengan thumbnail di tengah dan sisi hitam.
+// Menampilkan kartu video.
 function renderVideos(videos) {
   gridEl.innerHTML = videos.map(video => {
     const id = getVideoId(video);
@@ -690,7 +779,6 @@ function handleRoute() {
     return;
   }
 
-  // Dukungan URL lama #watch-ID.
   const hash = window.location.hash;
 
   if (hash.startsWith("#watch-")) {
