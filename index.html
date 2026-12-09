@@ -1,504 +1,641 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="StreamKing - platform streaming video.">
-  <title>StreamKing - Platform Streaming Video</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080d18;
-      --panel: #111a2b;
-      --panel-2: #172238;
-      --text: #f4f7ff;
-      --muted: #9aa8c0;
-      --accent: #6d8cff;
-      --accent-2: #8d5cf6;
-      --line: rgba(255,255,255,.09);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at 15% -10%, #1c2c50 0, transparent 35%), var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    button, input { font: inherit; }
-    .topbar {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-      padding: 16px max(20px, calc((100% - 1180px)/2));
-      background: rgba(8,13,24,.88); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:850; letter-spacing:.3px; font-size:20px; white-space:nowrap; }
-    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 8px 24px #6d8cff45; }
-    .brand-mark svg { width:17px; height:17px; fill:white; margin-left:2px; }
-    .top-note { color:var(--muted); font-size:12px; }
-    main { width:min(1180px, calc(100% - 40px)); margin:0 auto; padding:34px 0 56px; }
-    .hero { margin-bottom:25px; }
-    .eyebrow { color:#9eafff; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
-    h1 { margin:8px 0 7px; font-size:clamp(27px,4vw,39px); letter-spacing:-1.2px; }
-    .sub { margin:0; color:var(--muted); font-size:14px; }
-    .search-wrap { margin:24px 0 27px; }
-    .search-form { display:flex; gap:10px; max-width:650px; }
-    .search-form input { min-width:0; flex:1; padding:14px 16px; border:1px solid var(--line); border-radius:13px; outline:none; background:var(--panel); color:var(--text); }
-    .search-form input:focus { border-color:#7891ff; box-shadow:0 0 0 3px #7891ff20; }
-    .search-form button, .pager button, .back-btn { border:0; border-radius:12px; padding:12px 18px; color:white; background:linear-gradient(135deg,var(--accent),var(--accent-2)); font-weight:750; cursor:pointer; }
-    button:disabled { opacity:.35; cursor:not-allowed; }
-    .section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:15px; }
-    .section-head h2 { margin:0; font-size:18px; }
-    .section-head span { color:var(--muted); font-size:12px; }
-    .video-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px 16px; }
-    .video-card { min-width:0; color:inherit; text-decoration:none; }
-    .thumb-box { position:relative; overflow:hidden; aspect-ratio:16/9; border-radius:14px; background:var(--panel-2); border:1px solid var(--line); }
-    .thumb-box img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s ease; }
-    .video-card:hover .thumb-box img { transform:scale(1.045); }
-    .duration-badge { position:absolute; right:9px; bottom:9px; padding:4px 7px; border-radius:6px; background:#050812d9; color:white; font-size:11px; font-weight:750; }
-    .video-card-title { margin:10px 2px 0; font-size:14px; line-height:1.45; font-weight:700; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .loader-box { grid-column:1/-1; min-height:130px; display:flex; align-items:center; justify-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:15px; background:var(--panel); color:var(--muted); text-align:center; }
-    .spinner { width:18px; height:18px; border:2px solid #ffffff35; border-top-color:#9eafff; border-radius:50%; animation:spin .8s linear infinite; }
-    @keyframes spin { to { transform:rotate(360deg); } }
-    .pager { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:28px; }
-    .pager span { min-width:60px; text-align:center; color:var(--muted); font-size:13px; }
-    #watchView { display:none; }
-    .watch-top { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:17px; }
-    .back-btn { background:var(--panel-2); border:1px solid var(--line); }
-    .player-shell { overflow:hidden; border:1px solid var(--line); border-radius:17px; background:#000; box-shadow:0 18px 55px #0005; }
-    .player-ratio { aspect-ratio:16/9; width:100%; }
-    .player-ratio iframe { display:block; width:100%; height:100%; border:0; }
-    .video-info { margin-top:18px; padding:20px; border:1px solid var(--line); border-radius:15px; background:var(--panel); }
-    .video-info h1 { margin:0 0 12px; font-size:23px; letter-spacing:-.5px; overflow-wrap:anywhere; }
-    .meta { display:flex; flex-wrap:wrap; gap:9px 18px; color:var(--muted); font-size:13px; }
-    footer { padding:22px 20px; border-top:1px solid var(--line); color:#77849b; text-align:center; font-size:12px; }
-    @media (max-width:950px) { .video-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media (max-width:650px) {
-      .topbar { padding:12px 16px; }
-      main { width:calc(100% - 30px); padding-top:25px; }
-      .top-note { display:none; }
-      .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 11px; }
-      .video-card-title { font-size:13px; }
-      .search-form { gap:7px; }
-      .search-form button { padding:11px 14px; }
-      .watch-top { align-items:flex-start; }
-      .player-shell { border-radius:11px; }
-      .video-info { padding:15px; }
-    }
-    @media (max-width:360px) { .video-grid { grid-template-columns:1fr; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="StreamKing - platform streaming video.">
+<title>StreamKing - Platform Streaming Video</title>
+
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#080d18;
+  --panel:#111a2b;
+  --panel2:#172238;
+  --text:#f4f7ff;
+  --muted:#9aa8c0;
+  --accent:#6d8cff;
+  --accent2:#8d5cf6;
+  --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(circle at 15% -10%,#1c2c50 0,transparent 35%),var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+button,input{font:inherit}
+.topbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:16px max(20px,calc((100% - 1180px)/2));
+  background:rgba(8,13,24,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  color:var(--text);text-decoration:none;
+  font-weight:850;font-size:20px;
+}
+.brand-mark{
+  display:grid;place-items:center;width:34px;height:34px;
+  border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+.brand-mark svg{width:17px;height:17px;fill:white}
+.top-note{color:var(--muted);font-size:12px}
+main{width:min(1180px,calc(100% - 40px));margin:auto;padding:34px 0 56px}
+.hero{margin-bottom:25px}
+.eyebrow{color:#9eafff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.search-wrap{margin:24px 0 27px}
+.search-form{display:flex;gap:10px;max-width:650px}
+.search-form input{
+  min-width:0;flex:1;padding:14px 16px;
+  border:1px solid var(--line);border-radius:13px;
+  background:var(--panel);color:var(--text);outline:none;
+}
+.search-form button,.pager button,.back-btn{
+  border:0;border-radius:12px;padding:12px 18px;
+  color:white;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  font-weight:750;cursor:pointer;
+}
+button:disabled{opacity:.35;cursor:not-allowed}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:15px;
+}
+.section-head h2{margin:0;font-size:18px}
+.section-head span{color:var(--muted);font-size:12px}
+.video-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px 16px;
+}
+.video-card{min-width:0;color:inherit;text-decoration:none}
+.thumb-box{
+  position:relative;overflow:hidden;aspect-ratio:16/9;
+  border-radius:14px;background:var(--panel2);
+  border:1px solid var(--line);
+}
+.thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.duration-badge{
+  position:absolute;right:9px;bottom:9px;
+  padding:4px 7px;border-radius:6px;
+  background:#050812d9;color:white;font-size:11px;
+}
+.video-card-title{
+  margin:10px 2px 0;font-size:14px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;
+}
+.loader-box{
+  grid-column:1/-1;min-height:130px;
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;padding:24px;border:1px solid var(--line);
+  border-radius:15px;background:var(--panel);
+  color:var(--muted);text-align:center;
+}
+.spinner{
+  width:18px;height:18px;border:2px solid #ffffff35;
+  border-top-color:#9eafff;border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pager{
+  display:flex;justify-content:center;align-items:center;
+  gap:14px;margin-top:28px;
+}
+.pager span{min-width:60px;text-align:center;color:var(--muted)}
+#watchView{display:none}
+.watch-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:17px;
+}
+.back-btn{background:var(--panel2);border:1px solid var(--line)}
+.player-shell{
+  overflow:hidden;border:1px solid var(--line);
+  border-radius:17px;background:#000;
+}
+.player-ratio{aspect-ratio:16/9;width:100%}
+.player-ratio iframe{width:100%;height:100%;border:0;display:block}
+.video-info{
+  margin-top:18px;padding:20px;
+  border:1px solid var(--line);border-radius:15px;
+  background:var(--panel);
+}
+.video-info h1{margin:0 0 12px;font-size:23px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:9px 18px;color:var(--muted);font-size:13px}
+footer{
+  padding:22px 20px;border-top:1px solid var(--line);
+  color:#77849b;text-align:center;font-size:12px;
+}
+@media(max-width:950px){
+  .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .topbar{padding:12px 16px}
+  main{width:calc(100% - 30px);padding-top:25px}
+  .top-note{display:none}
+  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 11px}
+  .video-card-title{font-size:13px}
+  .search-form{gap:7px}
+  .search-form button{padding:11px 14px}
+  .player-shell{border-radius:11px}
+  .video-info{padding:15px}
+}
+@media(max-width:360px){
+  .video-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="StreamKing beranda">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.2 5.2c.8.4.8 1.5 0 1.9l-9.2 5.2c-.7.4-1.6-.1-1.6-.9V5.8z"/></svg></span>
-      <span>StreamKing</span>
-    </a>
-    <div class="top-note">Temukan dan tonton video favoritmu</div>
-  </header>
 
-  <main>
-    <section id="homeView">
-      <div class="hero">
-        <div class="eyebrow">Streaming video</div>
-        <h1>Temukan tontonanmu.</h1>
-        <p class="sub">Cari video dan pilih yang ingin kamu tonton.</p>
-      </div>
-      <div class="search-wrap">
-        <form class="search-form" id="searchForm">
-          <input id="searchInput" type="search" placeholder="Cari judul video..." autocomplete="off" aria-label="Cari video">
-          <button type="submit">Cari</button>
-        </form>
-      </div>
-      <div class="section-head">
-        <h2>Video terbaru</h2>
-        <span>Daftar video</span>
-      </div>
-      <div class="video-grid" id="videoGrid">
-        <div class="loader-box"><div class="spinner"></div>Memuat daftar video...</div>
-      </div>
-      <nav class="pager" aria-label="Navigasi halaman">
-        <button id="prevBtn" type="button" disabled>Sebelumnya</button>
-        <span id="pageIndicator">1 / 1</span>
-        <button id="nextBtn" type="button" disabled>Berikutnya</button>
-      </nav>
-    </section>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="StreamKing beranda">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.2 5.2c.8.4.8 1.5 0 1.9l-9.2 5.2c-.7.4-1.6-.1-1.6-.9V5.8z"/>
+      </svg>
+    </span>
+    <span>StreamKing</span>
+  </a>
+  <div class="top-note">Temukan dan tonton video favoritmu</div>
+</header>
 
-    <section id="watchView">
-      <div class="watch-top">
-        <button class="back-btn" type="button" onclick="goHome(false)">← Kembali</button>
-        <span class="top-note">Sedang diputar</span>
-      </div>
-      <div class="player-shell">
-        <div class="player-ratio">
-          <iframe id="embedFrame" src="about:blank" title="Pemutar video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="origin"></iframe>
-        </div>
-      </div>
-      <div class="video-info">
-        <h1 id="videoTitle">Video Stream</h1>
-        <div class="meta">
-          <span>Diunggah: <strong id="videoDate">-</strong></span>
-          <span>Durasi: <strong id="videoDuration">HD</strong></span>
-        </div>
-      </div>
-    </section>
-  </main>
+<main>
 
-  <footer>StreamKing · Platform Streaming Video</footer>
+<section id="homeView">
+  <div class="hero">
+    <div class="eyebrow">Streaming video</div>
+    <h1>Temukan tontonanmu.</h1>
+    <p class="sub">Cari video dan pilih yang ingin kamu tonton.</p>
+  </div>
+
+  <div class="search-wrap">
+    <form class="search-form" id="searchForm">
+      <input id="searchInput" type="search"
+        placeholder="Cari judul video..." autocomplete="off">
+      <button type="submit">Cari</button>
+    </form>
+  </div>
+
+  <div class="section-head">
+    <h2>Video terbaru</h2>
+    <span>Daftar video</span>
+  </div>
+
+  <div class="video-grid" id="videoGrid">
+    <div class="loader-box">
+      <div class="spinner"></div>Memuat daftar video...
+    </div>
+  </div>
+
+  <nav class="pager">
+    <button id="prevBtn" disabled>Sebelumnya</button>
+    <span id="pageIndicator">1 / 1</span>
+    <button id="nextBtn" disabled>Berikutnya</button>
+  </nav>
+</section>
+
+<section id="watchView">
+  <div class="watch-top">
+    <button class="back-btn" id="backBtn">← Kembali</button>
+    <span class="top-note">Sedang diputar</span>
+  </div>
+
+  <div class="player-shell">
+    <div class="player-ratio">
+      <iframe id="embedFrame"
+        src="about:blank"
+        title="Pemutar video"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <div class="video-info">
+    <h1 id="videoTitle">Video Stream</h1>
+    <div class="meta">
+      <span>Diunggah: <strong id="videoDate">-</strong></span>
+      <span>Durasi: <strong id="videoDuration">HD</strong></span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>StreamKing · Platform Streaming Video</footer>
 
 <script>
-  // Ganti dengan API Key milikmu.
-  const API_KEY = "a511be200d6dc417a937068bcb8c1e3f9a93dc8c62c9f9053b26a40237613eb1";
-  const LIMIT = 24;
-  const DURATION_MODE = "menit";
-  const DEFAULT_MIRRORS = [
-    "https://vidaraa.cc/e/",
-    "https://vidara.so/e/",
-    "https://vidara.to/e/"
-  ];
+// MASUKKAN API KEY VIDARA BARU MILIKMU DI SINI
+const API_KEY = "a511be200d6dc417a937068bcb8c1e3f9a93dc8c62c9f9053b26a40237613eb1";
+const LIMIT = 24;
+const DURATION_MODE = "menit";
 
-  let currentPage = 1;
-  let totalPages = 1;
-  let searchQuery = "";
-  let cachedVideos = {};
-  let hasLoadedHome = false;
-  let searchTimer = null;
+const DEFAULT_MIRRORS = [
+  "https://vidaraa.cc/e/",
+  "https://vidara.so/e/",
+  "https://vidara.to/e/"
+];
 
-  const isHttp = ["http:", "https:"].includes(window.location.protocol);
+let currentPage = 1;
+let totalPages = 1;
+let searchQuery = "";
+let cachedVideos = {};
+let hasLoadedHome = false;
+let searchTimer = null;
 
-  const homeView = document.getElementById("homeView");
-  const watchView = document.getElementById("watchView");
-  const gridEl = document.getElementById("videoGrid");
-  const searchInput = document.getElementById("searchInput");
-  const searchForm = document.getElementById("searchForm");
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const pageIndicator = document.getElementById("pageIndicator");
-  const embedFrame = document.getElementById("embedFrame");
+const homeView = document.getElementById("homeView");
+const watchView = document.getElementById("watchView");
+const gridEl = document.getElementById("videoGrid");
+const searchInput = document.getElementById("searchInput");
+const searchForm = document.getElementById("searchForm");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const pageIndicator = document.getElementById("pageIndicator");
+const embedFrame = document.getElementById("embedFrame");
 
-  // Pastikan elemen HTML yang diperlukan tersedia.
-  const requiredElements = {
-    homeView, watchView, gridEl, searchInput, searchForm,
-    prevBtn, nextBtn, pageIndicator, embedFrame,
-    videoTitle: document.getElementById("videoTitle"),
-    videoDate: document.getElementById("videoDate"),
-    videoDuration: document.getElementById("videoDuration")
-  };
+// Membersihkan teks sebelum dimasukkan ke HTML.
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
 
-  const missingElements = Object.entries(requiredElements)
-    .filter(([, element]) => !element)
-    .map(([name]) => name);
-
-  if (missingElements.length) {
-    console.error("Elemen HTML belum ditemukan:", missingElements.join(", "));
+// Mengambil ID asli video Vidara.
+function getVideoId(video) {
+  if (video?.filecode) {
+    return String(video.filecode);
   }
 
-  function esc(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char]));
-  }
-
-  function getVideoId(video) {
-    if (video?.filecode) return String(video.filecode);
-    if (video?.link) {
+  if (video?.link) {
+    try {
+      const url = new URL(video.link);
+      const parts = url.pathname.split("/").filter(Boolean);
+      return parts[parts.length - 1] || "";
+    } catch (error) {
       return String(video.link).split("/").filter(Boolean).pop() || "";
     }
-    return "";
   }
 
-  function formatDuration(value) {
-    if (DURATION_MODE === "hd" || value == null || value === "") return "HD";
+  return "";
+}
 
-    const raw = String(value);
-    if (raw.includes(":")) return raw;
+// Mengubah durasi video.
+function formatDuration(value) {
+  if (DURATION_MODE === "hd" || !value) return "HD";
 
-    const number = Number.parseInt(raw, 10);
-    if (!Number.isFinite(number) || number <= 0) return "HD";
+  const raw = String(value);
+  if (raw.includes(":")) return raw;
 
-    if (DURATION_MODE === "menit") {
-      if (number >= 60) {
-        const hours = Math.floor(number / 60);
-        const minutes = number % 60;
-        return `${hours}:${String(minutes).padStart(2, "0")}:00`;
-      }
-      return `${String(number).padStart(2, "0")}:00`;
+  const num = parseInt(raw, 10);
+  if (isNaN(num) || num <= 0) return "HD";
+
+  if (DURATION_MODE === "menit") {
+    if (num >= 60) {
+      const h = Math.floor(num / 60);
+      const m = num % 60;
+      return `${h}:${String(m).padStart(2,"0")}:00`;
     }
-
-    const hours = Math.floor(number / 3600);
-    const minutes = Math.floor((number % 3600) / 60);
-    const seconds = number % 60;
-
-    if (hours > 0) {
-      return `${hours}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    }
-    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    return `${String(num).padStart(2,"0")}:00`;
   }
 
-  async function callApi(endpointWithQuery) {
-    // Coba proxy Cloudflare Pages terlebih dahulu.
-    if (isHttp) {
-      try {
-        const proxyResponse = await fetch(`/_api${endpointWithQuery}`);
-        if (proxyResponse.ok) {
-          return await proxyResponse.json();
-        }
-      } catch (error) {
-        console.warn("Proxy API tidak tersedia, mencoba API langsung.", error);
-      }
-    }
+  const h = Math.floor(num / 3600);
+  const m = Math.floor((num % 3600) / 60);
+  const s = num % 60;
 
-    // Fallback langsung ke API Vidara.
-    try {
-      const response = await fetch(
-        `https://api.vidara.so${endpointWithQuery}`
-      );
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      return await response.json();
-    } catch (error) {
-      throw new Error(
-        "Koneksi API gagal. Periksa API Key, konfigurasi proxy Cloudflare Pages, atau akses API Vidara."
-      );
-    }
+  if (h > 0) {
+    return `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
   }
 
-  async function fetchVideos(page = 1) {
-    currentPage = page;
-    hasLoadedHome = true;
-    gridEl.innerHTML =
-      '<div class="loader-box"><div class="spinner"></div>Memuat daftar video...</div>';
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
 
-    let endpoint =
-      `/v1/video/list?api_key=${encodeURIComponent(API_KEY)}` +
-      `&page=${currentPage}&limit=${LIMIT}`;
+// Menghubungkan website ke API.
+async function callApi(endpoint) {
+  try {
+    const response = await fetch(
+      `https://api.vidara.so${endpoint}`
+    );
 
-    if (searchQuery) {
-      endpoint += `&title=${encodeURIComponent(searchQuery)}`;
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
     }
 
-    try {
-      const data = await callApi(endpoint);
+    return await response.json();
 
-      if (Number(data?.status) !== 200) {
-        throw new Error(
-          `Respon API (${data?.status ?? "tidak diketahui"}): ${data?.msg || "Permintaan gagal"}`
-        );
-      }
+  } catch (error) {
+    throw new Error(
+      "Koneksi API gagal. Periksa API Key atau akses API Vidara."
+    );
+  }
+}
 
-      const videos = data?.result?.videos || [];
-      const totalItems = Number(data?.result?.total ?? videos.length);
-      totalPages = Math.max(1, Math.ceil(totalItems / LIMIT));
+// Memuat daftar video.
+async function fetchVideos(page = 1) {
+  currentPage = page;
+  hasLoadedHome = true;
 
-      if (videos.length) {
-        videos.forEach(video => {
-          const id = getVideoId(video);
-          if (id) cachedVideos[id] = video;
-        });
-        renderVideos(videos);
-      } else {
-        gridEl.innerHTML =
-          '<div class="loader-box">Tidak ada video yang ditemukan.</div>';
-      }
-    } catch (error) {
-      totalPages = 1;
+  gridEl.innerHTML =
+    '<div class="loader-box"><div class="spinner"></div>Memuat daftar video...</div>';
+
+  let endpoint =
+    `/v1/video/list?api_key=${encodeURIComponent(API_KEY)}` +
+    `&page=${currentPage}&limit=${LIMIT}`;
+
+  if (searchQuery) {
+    endpoint += `&title=${encodeURIComponent(searchQuery)}`;
+  }
+
+  try {
+    const data = await callApi(endpoint);
+
+    if (Number(data?.status) !== 200) {
+      throw new Error(data?.msg || "API gagal");
+    }
+
+    const videos = data?.result?.videos || [];
+    const totalItems = Number(data?.result?.total ?? videos.length);
+
+    totalPages = Math.max(1, Math.ceil(totalItems / LIMIT));
+
+    if (videos.length > 0) {
+      videos.forEach(video => {
+        const id = getVideoId(video);
+        if (id) cachedVideos[id] = video;
+      });
+
+      renderVideos(videos);
+
+    } else {
       gridEl.innerHTML =
-        `<div class="loader-box" style="color:#fca5a5;">` +
-        `<strong>Gagal memuat video:</strong><br>${esc(error.message)}</div>`;
+        '<div class="loader-box">Tidak ada video ditemukan.</div>';
     }
 
-    pageIndicator.textContent = `${currentPage} / ${totalPages}`;
-    prevBtn.disabled = currentPage <= 1;
-    nextBtn.disabled = currentPage >= totalPages;
+  } catch (error) {
+    totalPages = 1;
+
+    gridEl.innerHTML =
+      `<div class="loader-box" style="color:#fca5a5">
+      <strong>Gagal memuat video:</strong><br>
+      ${esc(error.message)}
+      </div>`;
   }
 
-  function renderVideos(videos) {
-    gridEl.innerHTML = videos.map(video => {
-      const id = getVideoId(video);
-      const title = video?.title || "Video tanpa judul";
-      const thumbnail = video?.thumbnail ||
-        `https://picsum.photos/seed/${encodeURIComponent(id || "video")}/640/360`;
+  pageIndicator.textContent = `${currentPage} / ${totalPages}`;
+  prevBtn.disabled = currentPage <= 1;
+  nextBtn.disabled = currentPage >= totalPages;
+}
 
-      return `
-        <a href="#watch-${encodeURIComponent(id)}"
-           class="video-card"
-           data-filecode="${esc(id)}">
-          <div class="thumb-box">
-            <img
-              src="${esc(thumbnail)}"
-              onerror="this.onerror=null;this.src='https://picsum.photos/seed/video/640/360';"
-              alt="${esc(title)}"
-              loading="lazy"
-            />
-            <span class="duration-badge">${esc(formatDuration(video?.length))}</span>
-          </div>
-          <h2 class="video-card-title" title="${esc(title)}">${esc(title)}</h2>
-        </a>
-      `;
-    }).join("");
+// Menampilkan kartu video dengan URL /d/ID.
+function renderVideos(videos) {
+  gridEl.innerHTML = videos.map(video => {
+    const id = getVideoId(video);
+    const title = video?.title || "Video tanpa judul";
+
+    const thumbnail = video?.thumbnail ||
+      `https://picsum.photos/seed/${encodeURIComponent(id || "video")}/640/360`;
+
+    return `
+      <a href="/d/${encodeURIComponent(id)}"
+         class="video-card"
+         data-filecode="${esc(id)}">
+
+        <div class="thumb-box">
+          <img src="${esc(thumbnail)}"
+            onerror="this.onerror=null;this.src='https://picsum.photos/seed/video/640/360'"
+            alt="${esc(title)}"
+            loading="lazy">
+
+          <span class="duration-badge">
+            ${esc(formatDuration(video?.length))}
+          </span>
+        </div>
+
+        <h2 class="video-card-title">
+          ${esc(title)}
+        </h2>
+      </a>
+    `;
+  }).join("");
+}
+
+// Membuka player berdasarkan ID video.
+async function openWatch(filecode, updateUrl = true) {
+  if (!filecode) return;
+
+  homeView.style.display = "none";
+  watchView.style.display = "block";
+
+  // Mengubah URL menjadi /d/ID.
+  if (updateUrl) {
+    history.pushState(
+      {filecode},
+      "",
+      `/d/${encodeURIComponent(filecode)}`
+    );
   }
 
-  async function openWatch(filecode, updateUrl = true) {
-    if (!filecode) return;
+  window.scrollTo({top:0,behavior:"smooth"});
 
-    homeView.style.display = "none";
-    watchView.style.display = "block";
+  let video = cachedVideos[filecode];
 
-    if (updateUrl) {
-      window.location.hash = "watch-" + encodeURIComponent(filecode);
-    }
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    let video = cachedVideos[filecode];
-
-    if (!video) {
-      embedFrame.src = DEFAULT_MIRRORS[0] + encodeURIComponent(filecode);
-
-      try {
-        const info = await callApi(
-          `/v1/video/info?api_key=${encodeURIComponent(API_KEY)}` +
-          `&filecode=${encodeURIComponent(filecode)}`
-        );
-
-        const item = Array.isArray(info?.result)
-          ? info.result[0]
-          : info?.result;
-
-        if (item) {
-          video = {
-            filecode: item.filecode || filecode,
-            title: item.video_title || item.title || "Video Stream",
-            length: item.video_length ?? item.length,
-            uploaded: item.video_created || item.uploaded || "-",
-            link: item.link || `https://vidaraa.cc/${encodeURIComponent(filecode)}`
-          };
-          cachedVideos[filecode] = video;
-        }
-      } catch (error) {
-        console.warn("Informasi video tidak berhasil dimuat:", error);
-      }
-    }
-
-    let primaryEmbed = DEFAULT_MIRRORS[0];
+  // Mengambil informasi jika video belum ada di cache.
+  if (!video) {
+    embedFrame.src =
+      DEFAULT_MIRRORS[0] + encodeURIComponent(filecode);
 
     try {
-      if (video?.link) {
-        primaryEmbed = new URL(video.link).origin + "/e/";
+      const info = await callApi(
+        `/v1/video/info?api_key=${encodeURIComponent(API_KEY)}` +
+        `&filecode=${encodeURIComponent(filecode)}`
+      );
+
+      const item = Array.isArray(info?.result)
+        ? info.result[0]
+        : info?.result;
+
+      if (item) {
+        video = {
+          filecode:item.filecode || filecode,
+          title:item.video_title || item.title || "Video Stream",
+          length:item.video_length ?? item.length,
+          uploaded:item.video_created || item.uploaded || "-",
+          link:item.link || ""
+        };
+
+        cachedVideos[filecode] = video;
       }
+
     } catch (error) {
-      console.warn("Link video tidak valid, memakai mirror default.");
+      console.warn("Info video gagal dimuat:",error);
     }
-
-    const targetSrc = primaryEmbed + encodeURIComponent(filecode);
-    if (embedFrame.src !== targetSrc) {
-      embedFrame.src = targetSrc;
-    }
-
-    const titleText = video?.title || "Video Stream";
-    document.title = `${titleText} - StreamKing`;
-    document.getElementById("videoTitle").textContent = titleText;
-    document.getElementById("videoDate").textContent = video?.uploaded || "-";
-    document.getElementById("videoDuration").textContent =
-      formatDuration(video?.length);
   }
 
-  function goHome(resetSearch = false, updateUrl = true) {
-    embedFrame.src = "about:blank";
-    watchView.style.display = "none";
-    homeView.style.display = "block";
-    document.title = "StreamKing - Platform Streaming Video";
+  // Menentukan alamat player.
+  let primaryEmbed = DEFAULT_MIRRORS[0];
 
-    if (updateUrl) {
-      if (window.location.hash) {
-        history.pushState({}, document.title, window.location.pathname + window.location.search);
-      }
+  try {
+    if (video?.link) {
+      const url = new URL(video.link);
+      primaryEmbed = url.origin + "/e/";
     }
-
-    if (resetSearch) {
-      searchQuery = "";
-      searchInput.value = "";
-      fetchVideos(1);
-    } else if (!hasLoadedHome) {
-      fetchVideos(1);
-    }
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (error) {
+    console.warn("Menggunakan mirror default.");
   }
 
-  // Klik kartu video.
-  gridEl.addEventListener("click", event => {
-    const card = event.target.closest(".video-card");
-    if (!card) return;
+  const targetSrc =
+    primaryEmbed + encodeURIComponent(filecode);
 
-    if (
-      event.ctrlKey || event.metaKey || event.shiftKey ||
-      event.button !== 0
-    ) return;
+  if (embedFrame.src !== targetSrc) {
+    embedFrame.src = targetSrc;
+  }
 
-    event.preventDefault();
-    openWatch(card.dataset.filecode);
-  });
+  const titleText = video?.title || "Video Stream";
 
-  // Pencarian otomatis.
-  searchInput.addEventListener("input", event => {
-    clearTimeout(searchTimer);
-    searchQuery = event.target.value.trim();
+  document.title = `${titleText} - StreamKing`;
+  document.getElementById("videoTitle").textContent = titleText;
+  document.getElementById("videoDate").textContent =
+    video?.uploaded || "-";
+  document.getElementById("videoDuration").textContent =
+    formatDuration(video?.length);
+}
 
-    searchTimer = setTimeout(() => {
-      if (watchView.style.display === "block") goHome(false);
-      fetchVideos(1);
-    }, 500);
-  });
+// Kembali ke halaman utama.
+function goHome(resetSearch = false, updateUrl = true) {
+  embedFrame.src = "about:blank";
 
-  // Submit pencarian.
-  searchForm.addEventListener("submit", event => {
-    event.preventDefault();
-    clearTimeout(searchTimer);
-    searchQuery = searchInput.value.trim();
+  watchView.style.display = "none";
+  homeView.style.display = "block";
 
-    if (watchView.style.display === "block") goHome(false);
+  document.title = "StreamKing - Platform Streaming Video";
+
+  if (updateUrl) {
+    history.pushState({}, "", "/");
+  }
+
+  if (resetSearch) {
+    searchQuery = "";
+    searchInput.value = "";
     fetchVideos(1);
-  });
 
-  prevBtn.addEventListener("click", () => {
-    if (currentPage > 1) {
-      fetchVideos(currentPage - 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  });
-
-  nextBtn.addEventListener("click", () => {
-    if (currentPage < totalPages) {
-      fetchVideos(currentPage + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  });
-
-  function handleRoute() {
-    const hash = window.location.hash;
-    if (hash.startsWith("#watch-")) {
-      const code = decodeURIComponent(hash.slice(7)).trim();
-      if (code) {
-        openWatch(code, false);
-        return;
-      }
-    }
-
-    goHome(false, false);
+  } else if (!hasLoadedHome) {
+    fetchVideos(1);
   }
 
-  window.addEventListener("popstate", handleRoute);
-  window.addEventListener("hashchange", handleRoute);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
-  handleRoute();
+// Klik kartu video.
+gridEl.addEventListener("click", event => {
+  const card = event.target.closest(".video-card");
+  if (!card) return;
+
+  if (
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.button !== 0
+  ) return;
+
+  event.preventDefault();
+
+  openWatch(card.dataset.filecode);
+});
+
+// Tombol kembali.
+document.getElementById("backBtn").addEventListener("click", () => {
+  goHome(false, true);
+});
+
+// Pencarian otomatis.
+searchInput.addEventListener("input", event => {
+  clearTimeout(searchTimer);
+
+  searchQuery = event.target.value.trim();
+
+  searchTimer = setTimeout(() => {
+    if (watchView.style.display === "block") {
+      goHome(false, true);
+    }
+
+    fetchVideos(1);
+  }, 500);
+});
+
+// Submit pencarian.
+searchForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  clearTimeout(searchTimer);
+  searchQuery = searchInput.value.trim();
+
+  if (watchView.style.display === "block") {
+    goHome(false, true);
+  }
+
+  fetchVideos(1);
+});
+
+// Halaman sebelumnya.
+prevBtn.addEventListener("click", () => {
+  if (currentPage > 1) {
+    fetchVideos(currentPage - 1);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+});
+
+// Halaman berikutnya.
+nextBtn.addEventListener("click", () => {
+  if (currentPage < totalPages) {
+    fetchVideos(currentPage + 1);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+});
+
+// Membaca URL ketika halaman dibuka atau browser kembali.
+function handleRoute() {
+  const pathMatch =
+    window.location.pathname.match(/^\/d\/([^/?#]+)/);
+
+  if (pathMatch && pathMatch[1]) {
+    openWatch(decodeURIComponent(pathMatch[1]), false);
+    return;
+  }
+
+  // Dukungan URL lama #watch-ID.
+  const hash = window.location.hash;
+
+  if (hash.startsWith("#watch-")) {
+    const code = decodeURIComponent(hash.slice(7)).trim();
+
+    if (code) {
+      openWatch(code, false);
+      return;
+    }
+  }
+
+  goHome(false, false);
+}
+
+window.addEventListener("popstate", handleRoute);
+window.addEventListener("hashchange", handleRoute);
+
+// Jalankan ketika website dibuka.
+handleRoute();
+
 </script>
 
 </body>
