@@ -162,6 +162,17 @@ button:disabled{opacity:.35;cursor:not-allowed}
   opacity:.85;
   transform:translateY(-2px);
 }
+
+/* Adsterra Banner */
+.adsterra-banner{
+  width:100%;
+  min-height:50px;
+  margin:25px auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
 footer{
   padding:22px 20px;border-top:1px solid var(--line);
   color:#77849b;text-align:center;font-size:12px;
@@ -226,6 +237,22 @@ footer{
     <div class="loader-box">
       <div class="spinner"></div>Memuat daftar video...
     </div>
+  </div>
+
+  <!-- Adsterra Banner 320x50 -->
+  <div class="adsterra-banner">
+    <script>
+      atOptions = {
+        'key' : 'e970eb76b18e744a27442ea05cfdf982',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false"
+      src="https://carwheelcn.com/22/e970eb76b18e744a27442ea05cfdf982">
+    </script>
   </div>
 
   <nav class="pager">
