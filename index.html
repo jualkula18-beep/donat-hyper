@@ -111,6 +111,52 @@ h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
 .telegram-btn{background:#168bd0}
 .whatsapp-btn{background:#168b55}
 
+/* Tips Brave */
+.brave-tip{
+  margin:12px 0 25px;
+  padding:12px 15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#172238;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+}
+.brave-icon{
+  width:36px;
+  height:36px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#ff5722;
+  font-size:20px;
+}
+.brave-content{flex:1;min-width:0}
+.brave-content strong{
+  display:block;
+  font-size:12px;
+  color:#fff;
+  margin-bottom:3px;
+}
+.brave-content p{
+  margin:0;
+  color:#aab6ca;
+  font-size:11px;
+  line-height:1.4;
+}
+.brave-link{
+  display:inline-block;
+  margin-top:7px;
+  padding:7px 10px;
+  border-radius:7px;
+  background:#ff5722;
+  color:#fff;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:800;
+}
+
 .search-wrap{margin:24px 0 27px}
 .search-form{display:flex;gap:10px;max-width:650px}
 .search-form input{
@@ -305,6 +351,21 @@ footer{
           <strong>WhatsApp</strong>
           <small>Ikuti Saluran</small>
         </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Tips Brave Browser -->
+  <div class="brave-tip">
+    <div class="brave-icon">🛡️</div>
+    <div class="brave-content">
+      <strong>TIPS</strong>
+      <p>Pake browser Brave ya agar iklan tidak terlalu banyak.</p>
+      <a href="https://brave.com/download/"
+         class="brave-link"
+         target="_blank"
+         rel="noopener noreferrer">
+        DOWNLOAD BRAVE →
       </a>
     </div>
   </div>
