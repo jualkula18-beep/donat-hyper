@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <meta name="description" content="Donat Hyper - platform streaming video.">
-
 <meta name="profiton-domain-verification" content="394aaa9c6e18c357eac52559387fae00fed418bd1d834799bda16c4486ece46e">
 
 <title>Donat Hyper - Platform Streaming Video</title>
@@ -112,7 +112,7 @@ h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
 
 /* Pemberitahuan Chrome */
 .chrome-notice{
-  margin:15px 0 25px;
+  margin:15px 0 15px;
   padding:12px 14px;
   text-align:center;
   color:#fff;
@@ -124,7 +124,22 @@ h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
 }
 .watch-chrome-notice{
   margin-top:18px;
-  margin-bottom:0;
+  margin-bottom:12px;
+}
+
+/* Banner Adsterra */
+.adsterra-banner{
+  width:100%;
+  min-height:50px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:15px auto 22px;
+  overflow:hidden;
+}
+.adsterra-banner iframe{
+  max-width:100%;
+  border:0;
 }
 
 .search-wrap{margin:24px 0 27px}
@@ -289,35 +304,43 @@ footer{
     <div class="community-buttons">
       <a href="https://t.me/+MdGaM-uYncUxZWFl"
          class="community-btn telegram-btn"
-         target="_blank"
-         rel="noopener noreferrer">
+         target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="currentColor" d="M21.9 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.5 14l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.4c.9-.3 1.8.2 1.6.8z"/>
         </svg>
-        <span>
-          <strong>Telegram</strong>
-          <small>Gabung Grup</small>
-        </span>
+        <span><strong>Telegram</strong><small>Gabung Grup</small></span>
       </a>
 
       <a href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
          class="community-btn whatsapp-btn"
-         target="_blank"
-         rel="noopener noreferrer">
+         target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4zM12.1 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.7 9.7 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c-.1 5.3-4.5 9.7-9.9 9.7zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.6.2-.2.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/>
         </svg>
-        <span>
-          <strong>WhatsApp</strong>
-          <small>Ikuti Saluran</small>
-        </span>
+        <span><strong>WhatsApp</strong><small>Ikuti Saluran</small></span>
       </a>
     </div>
   </div>
 
-  <!-- Pemberitahuan Chrome halaman utama -->
+  <!-- Pemberitahuan Chrome -->
   <div class="chrome-notice">
-    📢 Agar video lebih lancar, buka Donat Hyper lewat Google Chrome.
+    📢 Agar videonya lebih lancar, buka Donat Hyper lewat Google Chrome ya.
+  </div>
+
+  <!-- Adsterra Banner Halaman Utama -->
+  <div class="adsterra-banner">
+    <script>
+      atOptions = {
+        'key' : 'e970eb76b18e744a27442ea05cfdf982',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false"
+      src="https://carwheelcn.com/22/e970eb76b18e744a27442ea05cfdf982">
+    </script>
   </div>
 
   <div class="search-wrap">
@@ -375,15 +398,30 @@ footer{
   <div class="download-area">
     <a href="https://uplcm.com/4/9797999"
        class="download-btn"
-       target="_blank"
-       rel="noopener noreferrer">
+       target="_blank" rel="noopener noreferrer">
       ⬇ DOWNLOAD VIDEO
     </a>
   </div>
 
-  <!-- Pemberitahuan Chrome halaman video -->
+  <!-- Pemberitahuan Chrome Halaman Video -->
   <div class="chrome-notice watch-chrome-notice">
-    📢 Agar video lebih lancar, buka Donat Hyper lewat Google Chrome.
+    📢 Agar videonya lebih lancar, buka Donat Hyper lewat Google Chrome ya.
+  </div>
+
+  <!-- Adsterra Banner Halaman Video -->
+  <div class="adsterra-banner">
+    <script>
+      atOptions = {
+        'key' : 'e970eb76b18e744a27442ea05cfdf982',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false"
+      src="https://carwheelcn.com/22/e970eb76b18e744a27442ea05cfdf982">
+    </script>
   </div>
 </section>
 
@@ -429,9 +467,7 @@ function esc(value) {
 }
 
 function getVideoId(video) {
-  if (video?.filecode) {
-    return String(video.filecode);
-  }
+  if (video?.filecode) return String(video.filecode);
 
   if (video?.link) {
     try {
@@ -461,7 +497,6 @@ function formatDuration(value) {
       const m = num % 60;
       return `${h}:${String(m).padStart(2,"0")}:00`;
     }
-
     return `${String(num).padStart(2,"0")}:00`;
   }
 
@@ -581,9 +616,7 @@ function renderVideos(videos) {
           </span>
         </div>
 
-        <h2 class="video-card-title">
-          ${esc(title)}
-        </h2>
+        <h2 class="video-card-title">${esc(title)}</h2>
       </a>
     `;
   }).join("");
@@ -715,7 +748,6 @@ gridEl.addEventListener("click", event => {
   ) return;
 
   event.preventDefault();
-
   openWatch(card.dataset.filecode);
 });
 
@@ -727,14 +759,12 @@ document.getElementById("backBtn").addEventListener("click", () => {
 // Pencarian otomatis.
 searchInput.addEventListener("input", event => {
   clearTimeout(searchTimer);
-
   searchQuery = event.target.value.trim();
 
   searchTimer = setTimeout(() => {
     if (watchView.style.display === "block") {
       goHome(false, true);
     }
-
     fetchVideos(1);
   }, 500);
 });
