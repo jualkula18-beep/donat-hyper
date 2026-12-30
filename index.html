@@ -253,7 +253,7 @@ footer{padding:22px 20px;border-top:1px solid var(--line);color:#77849b;text-ali
 
 <section id="watchView">
  <div class="watch-top">
-  <button class="back-btn" id="backBtn">← Kembali</button>
+  <button class="back-btn" id="backBtn" type="button">← Kembali</button>
   <span class="top-note">Sedang diputar</span>
  </div>
 
@@ -269,9 +269,9 @@ footer{padding:22px 20px;border-top:1px solid var(--line);color:#77849b;text-ali
  <div class="player-help">
   <p>Jika video belum muncul, coba pilih server lain atau buka melalui Chrome.</p>
   <div class="server-list">
-   <button class="server-btn active" data-server="0">Server 1</button>
-   <button class="server-btn" data-server="1">Server 2</button>
-   <button class="server-btn" data-server="2">Server 3</button>
+   <button type="button" class="server-btn active" data-server="0">Server 1</button>
+   <button type="button" class="server-btn" data-server="1">Server 2</button>
+   <button type="button" class="server-btn" data-server="2">Server 3</button>
   </div>
   <a class="chrome-open" id="watchChromeBtn" href="#">BUKA VIDEO DI CHROME</a>
  </div>
@@ -311,6 +311,7 @@ const DEFAULT_MIRRORS=[
 let currentPage=1,totalPages=1,searchQuery="";
 let cachedVideos={},hasLoadedHome=false,searchTimer=null;
 let currentFilecode="",currentServer=0;
+let watchRequestId=0;
 
 const homeView=document.getElementById("homeView");
 const watchView=document.getElementById("watchView");
@@ -406,37 +407,57 @@ function renderVideos(videos){
      <span class="duration-badge">${esc(formatDuration(video?.length))}</span>
     </div>
     <h2 class="video-card-title">${esc(title)}</h2>
-   </a>`;
+   </div>
+  </a>`;
  }).join("");
 }
 
+/* Tombol Chrome: coba buka Chrome dengan Android Intent.
+   Browser X bisa saja memblokir permintaan pembukaan aplikasi eksternal. */
 function chromeIntent(url){
- return "intent://"+url.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end";
+ const fallback=encodeURIComponent(url);
+ return "intent://"+url.replace(/^https?:\/\//,"")+
+  "#Intent;scheme=https;package=com.android.chrome;"+
+  "action=android.intent.action.VIEW;"+
+  "S.browser_fallback_url="+fallback+";end";
 }
 
 function updateChromeButtons(){
  const url=location.href;
  const intent=chromeIntent(url);
- document.getElementById("homeChromeBtn").href=intent;
- document.getElementById("watchChromeBtn").href=intent;
+ const homeButton=document.getElementById("homeChromeBtn");
+ const watchButton=document.getElementById("watchChromeBtn");
+ homeButton.href=intent;
+ watchButton.href=intent;
 }
 
 function setServer(index){
  if(!currentFilecode)return;
+ if(index<0||index>=DEFAULT_MIRRORS.length)return;
+
  currentServer=index;
  const video=cachedVideos[currentFilecode];
  let target="";
+
  if(index===0&&video?.link){
   try{
    const u=new URL(video.link);
    if(u.protocol==="https:"||u.protocol==="http:")target=u.href;
   }catch(e){}
  }
+
  if(!target){
   target=DEFAULT_MIRRORS[index]+encodeURIComponent(currentFilecode);
  }
+
  embedFrame.src="about:blank";
- setTimeout(()=>{embedFrame.src=target},100);
+ setTimeout(()=>{
+  /* Pastikan server yang dipilih masih sama saat timer berjalan. */
+  if(currentServer===index&&currentFilecode){
+   embedFrame.src=target;
+  }
+ },100);
+
  document.querySelectorAll(".server-btn").forEach(btn=>{
   btn.classList.toggle("active",Number(btn.dataset.server)===index);
  });
@@ -444,28 +465,40 @@ function setServer(index){
 
 async function openWatch(filecode,updateUrl=true){
  if(!filecode)return;
+
+ const requestId=++watchRequestId;
  currentFilecode=filecode;
  currentServer=0;
+
  homeView.style.display="none";
  watchView.style.display="block";
 
  if(updateUrl){
   history.pushState({filecode},"",`/d/${encodeURIComponent(filecode)}`);
  }
+
  updateChromeButtons();
  window.scrollTo({top:0,behavior:"instant"});
 
  let video=cachedVideos[filecode];
  embedFrame.src="about:blank";
 
+ document.querySelectorAll(".server-btn").forEach(btn=>{
+  btn.classList.toggle("active",Number(btn.dataset.server)===0);
+ });
+
  document.getElementById("videoTitle").textContent=video?.title||"Memuat video...";
  document.getElementById("videoDate").textContent=video?.uploaded||"-";
  document.getElementById("videoDuration").textContent=formatDuration(video?.length);
+
+ /* Tampilkan server pertama dulu agar pengguna tidak menunggu API. */
+ setServer(0);
 
  if(!video||!video.title||!video.link){
   try{
    const info=await callApi(`/v1/video/info?filecode=${encodeURIComponent(filecode)}`);
    const item=Array.isArray(info?.result)?info.result[0]:info?.result;
+
    if(Number(info?.status)===200&&item){
     video={
      ...(video||{}),
@@ -482,27 +515,41 @@ async function openWatch(filecode,updateUrl=true){
   }
  }
 
- if(currentFilecode!==filecode)return;
+ /* Abaikan respons lama jika pengguna sudah membuka video lain. */
+ if(requestId!==watchRequestId||currentFilecode!==filecode)return;
 
  document.getElementById("videoTitle").textContent=video?.title||"Video Stream";
  document.getElementById("videoDate").textContent=video?.uploaded||"-";
  document.getElementById("videoDuration").textContent=formatDuration(video?.length);
  document.title=`${video?.title||"Video Stream"} - Donat Hyper`;
 
- setServer(0);
+ /* Jangan paksa kembali ke Server 1 jika pengguna sudah memilih server lain. */
+ if(currentServer===0){
+  setServer(0);
+ }
+
  updateChromeButtons();
 }
 
 function goHome(resetSearch=false,updateUrl=true){
+ watchRequestId++;
  currentFilecode="";
+ currentServer=0;
  embedFrame.src="about:blank";
  watchView.style.display="none";
  homeView.style.display="block";
  document.title="Donat Hyper - Platform Streaming Video";
+
  if(updateUrl)history.pushState({},"","/");
+
  if(resetSearch){
-  searchQuery="";searchInput.value="";fetchVideos(1);
- }else if(!hasLoadedHome){fetchVideos(1)}
+  searchQuery="";
+  searchInput.value="";
+  fetchVideos(1);
+ }else if(!hasLoadedHome){
+  fetchVideos(1);
+ }
+
  updateChromeButtons();
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -515,10 +562,15 @@ gridEl.addEventListener("click",event=>{
  openWatch(card.dataset.filecode);
 });
 
-document.getElementById("backBtn").addEventListener("click",()=>goHome(false,true));
+document.getElementById("backBtn").addEventListener("click",()=>{
+ goHome(false,true);
+});
 
 document.querySelectorAll(".server-btn").forEach(btn=>{
- btn.addEventListener("click",()=>setServer(Number(btn.dataset.server)));
+ btn.addEventListener("click",event=>{
+  event.preventDefault();
+  setServer(Number(btn.dataset.server));
+ });
 });
 
 searchInput.addEventListener("input",event=>{
@@ -539,10 +591,17 @@ searchForm.addEventListener("submit",event=>{
 });
 
 prevBtn.addEventListener("click",()=>{
- if(currentPage>1){fetchVideos(currentPage-1);window.scrollTo({top:0,behavior:"smooth"})}
+ if(currentPage>1){
+  fetchVideos(currentPage-1);
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
 });
+
 nextBtn.addEventListener("click",()=>{
- if(currentPage<totalPages){fetchVideos(currentPage+1);window.scrollTo({top:0,behavior:"smooth"})}
+ if(currentPage<totalPages){
+  fetchVideos(currentPage+1);
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
 });
 
 function handleRoute(){
