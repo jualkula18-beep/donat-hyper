@@ -115,28 +115,6 @@ h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
 .community-btn small{font-size:10px;opacity:.85}
 .telegram-btn{background:#168bd0}
 .whatsapp-btn{background:#168b55}
-.chrome-notice{
- margin:22px 0 15px;
- padding:17px 14px;
- text-align:center;
- color:#fff;
- background:#172238;
- border:1px solid var(--line);
- border-radius:12px;
- font-size:14px;
- line-height:1.6
-}
-.chrome-open{
- display:block;
- margin-top:10px;
- padding:12px;
- border-radius:10px;
- text-align:center;
- text-decoration:none;
- color:white;
- font-weight:800;
- background:linear-gradient(135deg,#2878e8,#6d8cff)
-}
 .adsterra-banner{
  width:100%;
  min-height:50px;
@@ -362,7 +340,6 @@ footer{
  .player-shell{border-radius:11px}
  .video-info{padding:15px}
  .video-info h1{font-size:22px}
- .chrome-notice{font-size:14px}
 }
 @media(max-width:360px){
  .video-grid{grid-template-columns:1fr}
@@ -412,11 +389,6 @@ footer{
     <span><strong>WhatsApp</strong><small>Ikuti Saluran</small></span>
    </a>
   </div>
- </div>
-
- <div class="chrome-notice">
-  📢 Agar video bisa diputar dengan lancar, buka Donat Hyper melalui Google Chrome.
-  <a class="chrome-open" id="homeChromeBtn" href="#">BUKA DI CHROME</a>
  </div>
 
  <!-- ADSTERRA BANNER HALAMAN UTAMA -->
@@ -499,11 +471,6 @@ footer{
    rel="noopener noreferrer">
    ⬇ DOWNLOAD VIDEO
   </a>
- </div>
-
- <div class="chrome-notice">
-  📢 AGAR VIDEONYA BISA DI-PLAY, BUKA DONAT HYPER LEWAT GOOGLE CHROME YA!
-  <a class="chrome-open" id="watchChromeBtn" href="#">BUKA DI CHROME</a>
  </div>
 
  <!-- ADSTERRA BANNER HALAMAN VIDEO -->
@@ -695,23 +662,6 @@ function renderVideos(videos){
  }).join("");
 }
 
-function chromeIntent(url){
- const fallback=encodeURIComponent(url);
-
- return "intent://"+url.replace(/^https?:\/\//,"")+
-  "#Intent;scheme=https;package=com.android.chrome;"+
-  "action=android.intent.action.VIEW;"+
-  "S.browser_fallback_url="+fallback+";end";
-}
-
-function updateChromeButtons(){
- const url=location.href;
- const intent=chromeIntent(url);
-
- document.getElementById("homeChromeBtn").href=intent;
- document.getElementById("watchChromeBtn").href=intent;
-}
-
 function setServer(index){
  if(!currentFilecode)return;
  if(index<0||index>=DEFAULT_MIRRORS.length)return;
@@ -763,7 +713,6 @@ async function openWatch(filecode,updateUrl=true){
   );
  }
 
- updateChromeButtons();
  window.scrollTo({top:0,behavior:"instant"});
 
  let video=cachedVideos[filecode];
@@ -827,8 +776,6 @@ async function openWatch(filecode,updateUrl=true){
  if(currentServer===0){
   setServer(0);
  }
-
- updateChromeButtons();
 }
 
 function goHome(resetSearch=false,updateUrl=true){
@@ -855,8 +802,6 @@ function goHome(resetSearch=false,updateUrl=true){
  }else if(!hasLoadedHome){
   fetchVideos(1);
  }
-
- updateChromeButtons();
 
  window.scrollTo({top:0,behavior:"smooth"});
 }
