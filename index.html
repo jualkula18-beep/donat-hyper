@@ -126,7 +126,7 @@ h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
 }
 .adsterra-banner iframe{max-width:100%;border:0}
 
-/* ADILLA BANNER DI ATAS VIDEO */
+/* ADILLA BANNER */
 .adilla-banner-top{
  width:100%;
  display:flex;
@@ -137,21 +137,50 @@ h1{margin:8px 0;font-size:clamp(27px,4vw,39px)}
  min-height:0;
 }
 
-/* PETUNJUK GOOGLE CHROME */
-.chrome-note{
- margin:0 auto 12px;
- padding:10px 13px;
- border-radius:10px;
- background:#172238;
- border:1px solid rgba(255,255,255,.09);
- color:#cbd7f5;
+/* PETUNJUK GOOGLE CHROME BESAR */
+.chrome-notice{
+ background:linear-gradient(135deg,#123b70,#075985);
+ border:2px solid #38bdf8;
+ border-radius:14px;
+ padding:17px 15px;
+ margin:0 auto 15px;
  text-align:center;
- font-size:12px;
- line-height:1.5;
+ color:#fff;
+ box-shadow:0 5px 20px rgba(0,120,255,.15);
 }
-.chrome-note strong{
+.chrome-title{
+ font-size:17px;
+ font-weight:900;
+ color:#fde68a;
+ margin-bottom:10px;
+ line-height:1.4;
+}
+.chrome-message{
+ font-size:16px;
+ font-weight:750;
+ line-height:1.5;
  color:#fff;
 }
+.chrome-sub{
+ font-size:13px;
+ color:#dbeafe;
+ line-height:1.5;
+ margin:9px 0 14px;
+}
+.chrome-button{
+ display:block;
+ width:100%;
+ padding:13px 15px;
+ border:0;
+ border-radius:10px;
+ background:#fff;
+ color:#075985;
+ font-size:15px;
+ font-weight:900;
+ cursor:pointer;
+ box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+.chrome-button:active{transform:scale(.98)}
 
 .search-wrap{margin:24px 0 27px}
 .search-form{
@@ -356,6 +385,8 @@ footer{
  .player-shell{border-radius:11px}
  .video-info{padding:15px}
  .video-info h1{font-size:22px}
+ .chrome-title{font-size:16px}
+ .chrome-message{font-size:15px}
 }
 @media(max-width:360px){
  .video-grid{grid-template-columns:1fr}
@@ -453,14 +484,25 @@ footer{
   <span class="top-note">Sedang diputar</span>
  </div>
 
- <!-- ADILLA BANNER BARU DI ATAS VIDEO -->
+ <!-- ADILLA BANNER -->
  <div class="adilla-banner-top">
   <div data-banner-id="1511390"></div>
  </div>
 
  <!-- PETUNJUK GOOGLE CHROME -->
- <div class="chrome-note">
-  Agar video lebih lancar, buka link ini melalui <strong>Google Chrome</strong> ya!
+ <div class="chrome-notice">
+  <div class="chrome-title">
+   ⚠️ PERHATIAN! VIDEO SULIT DIPUTAR DI X
+  </div>
+  <div class="chrome-message">
+   Agar video bisa diputar dengan lebih lancar, silakan buka halaman ini melalui Google Chrome.
+  </div>
+  <div class="chrome-sub">
+   Jika video tidak bisa diputar di sini, tekan tombol di bawah untuk membuka melalui Chrome.
+  </div>
+  <button class="chrome-button" type="button" onclick="openInChrome()">
+   🌐 BUKA DI GOOGLE CHROME
+  </button>
  </div>
 
  <!-- PEMUTAR VIDEO -->
@@ -541,6 +583,18 @@ const prevBtn=document.getElementById("prevBtn");
 const nextBtn=document.getElementById("nextBtn");
 const pageIndicator=document.getElementById("pageIndicator");
 const embedFrame=document.getElementById("embedFrame");
+
+/* BUKA HALAMAN SAAT INI DI GOOGLE CHROME */
+function openInChrome(){
+ const currentUrl=location.href;
+ const cleanUrl=currentUrl.replace(/^https?:\/\//i,"");
+
+ const chromeIntent=
+  "intent://"+cleanUrl+
+  "#Intent;scheme=https;package=com.android.chrome;end";
+
+ window.location.href=chromeIntent;
+}
 
 function esc(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
